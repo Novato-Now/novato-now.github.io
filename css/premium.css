@@ -1,0 +1,228 @@
+/* ==========================================================================
+   Homepage polish layer. Loaded after style.css, by index.html only.
+   To go back to the previous look, remove its <link> and premium.js.
+   ========================================================================== */
+
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --section-space: clamp(56px, 6.6vw, 104px);
+}
+
+/* ── Type: one consistent heading and body style ── */
+.hero-title,
+.create-zoneup-title,
+.pg-gallery-section .pg-section-title,
+.targeting-title,
+.showcase-title,
+.features-title,
+.faq-title {
+  color: #f5f5f7;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* The words already have a normal space between them in the HTML */
+.hero-title .mp-word {
+  margin-right: 0;
+}
+
+.create-zoneup-desc,
+.targeting-desc,
+.showcase-desc {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.feature-item-desc,
+.faq-answer-text {
+  color: rgba(255, 255, 255, 0.64);
+  text-wrap: pretty;
+}
+
+/* ── Spacing: the same breathing room around every section ── */
+.create-zoneup-section,
+.pg-gallery-section,
+.targeting-section,
+.showcase-section,
+.features,
+.faq {
+  padding-top: var(--section-space);
+  padding-bottom: var(--section-space);
+}
+
+/* ── Surfaces ── */
+.feature-img-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  pointer-events: none;
+}
+
+/* These sit on plain black, so blurring what is behind them only cost speed */
+.chip,
+.faq-item {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Phone glow: fades out at its edges instead of being cut off in a box,
+   and uses a soft gradient in place of a live blur */
+.device-bg-shimmer {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: none;
+  transform: none;
+  animation: none;
+  filter: none;
+  mix-blend-mode: normal;
+  -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 35%, transparent 100%);
+}
+
+.device-bg-shimmer::before {
+  content: '';
+  position: absolute;
+  inset: -60%;
+  background: linear-gradient(52deg,
+      transparent 30%,
+      rgba(67, 206, 162, 0.07) 39%,
+      rgba(110, 215, 250, 0.15) 45%,
+      rgba(200, 240, 250, 0.2) 50%,
+      rgba(110, 215, 250, 0.15) 55%,
+      rgba(24, 90, 157, 0.07) 61%,
+      transparent 70%);
+  transform: translate(-70%, 70%);
+  animation: bgShimmerSlowSmooth 8s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+}
+
+/* ── Interaction ── */
+.hero-cta {
+  min-height: 48px;
+  padding: 12px 24px;
+}
+
+.hero-cta:active {
+  transform: scale(0.97);
+  transition-duration: 0.1s;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #43cea2;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.hero-cta:focus-visible {
+  border-radius: 9999px;
+}
+
+.faq-question:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Answers slide in gently; the old version scaled the text up from 70% */
+.faq-answer-inner.origin-left {
+  transform: translateY(-8px);
+  transition: opacity 0.35s var(--ease-out), transform 0.45s var(--ease-out);
+}
+
+.faq-item.open .faq-answer-inner.origin-left {
+  transform: none;
+}
+
+/* ── Motion ── */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Added by premium.js to content below the fold, removed once shown */
+  .reveal {
+    opacity: 0;
+    translate: 0 28px;
+  }
+
+  .reveal.is-shown {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 0.9s var(--ease-out) var(--reveal-delay, 0s),
+      translate 0.9s var(--ease-out) var(--reveal-delay, 0s);
+  }
+
+  /* Scroll-linked depth. The browser runs this itself, with no script. */
+  @supports (animation-timeline: view()) {
+    .hero-content {
+      animation: heroLeave linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 85vh;
+    }
+
+    .hero-video-wrapper {
+      animation: heroVideoLeave linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+
+    /* "hidden" would make the section its own scroller and stop the effect */
+    .showcase-section {
+      overflow: clip;
+    }
+
+    .showcase-row {
+      view-timeline: --row block;
+    }
+
+    .device-body {
+      animation: phoneDrift linear both;
+      animation-timeline: --row;
+    }
+  }
+}
+
+@keyframes heroLeave {
+  to {
+    opacity: 0;
+    translate: 0 90px;
+  }
+}
+
+@keyframes heroVideoLeave {
+  to {
+    scale: 1.08;
+  }
+}
+
+@keyframes phoneDrift {
+  from {
+    translate: 0 16px;
+  }
+
+  to {
+    translate: 0 -16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .device-bg-shimmer {
+    display: none;
+  }
+
+  .chips-row .chips-track {
+    animation: none;
+  }
+}
+
+/* Rest looping effects while their section is off screen */
+.is-resting .chips-track,
+.is-resting .device-bg-shimmer::before,
+.is-resting .coming-soon-dot,
+.is-resting .status-pulse-dot {
+  animation-play-state: paused;
+}

@@ -581,10 +581,28 @@ function initInfiniteSliders() {
 
       track.style.transform = `translate3d(${position}px, 0, 0)`;
 
-      requestAnimationFrame(tick);
+      frameId = requestAnimationFrame(tick);
     }
 
-    requestAnimationFrame(tick);
+    // Run only while the slider is on or near the screen
+    let frameId = null;
+    function setRunning(run) {
+      if (run && frameId === null) {
+        lastTimestamp = null;
+        frameId = requestAnimationFrame(tick);
+      } else if (!run && frameId !== null) {
+        cancelAnimationFrame(frameId);
+        frameId = null;
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => {
+        setRunning(entries[entries.length - 1].isIntersecting);
+      }, { rootMargin: '200px 0px' }).observe(container);
+    } else {
+      setRunning(true);
+    }
   });
 }
 

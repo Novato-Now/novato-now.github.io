@@ -56,14 +56,15 @@
   <!-- Preconnect and Asset Preloading -->
   <link rel="preconnect" href="https://web-assets-r2.zoneup.in" crossorigin>
   <link rel="dns-prefetch" href="https://web-assets-r2.zoneup.in">
-  <link rel="preload" as="image" href="https://web-assets-r2.zoneup.in/Home/hero-poster.webp" type="image/webp">
-  <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
-  <link href="https://fonts.cdnfonts.com/css/satoshi" rel="stylesheet">
+  <link rel="preload" as="image" href="https://web-assets-r2.zoneup.in/Home/hero-poster.webp" type="image/webp" fetchpriority="high">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/x-icon" href="https://web-assets-r2.zoneup.in/favIcon.svg">
   <link rel="stylesheet" href="style.css?v=63.0">
+  <link rel="stylesheet" href="css/premium.css?v=1">
 
   <!-- Schema.org JSON-LD Structured Data for High Google Search Ranking -->
   <script type="application/ld+json">
@@ -313,7 +314,8 @@
             <!-- Left Rotated Video Overlay -->
             <div class="create-zoneup-video-card">
               <video loop muted playsinline webkit-playsinline x5-playsinline preload="none"
-                poster="https://web-assets-r2.zoneup.in/Home/guidance2-poster.webp">
+                poster="assets/home/guidance2-poster.webp">
+                <source src="assets/home/guidance2.mp4" type="video/mp4">
                 <source src="https://web-assets-r2.zoneup.in/Home/guidance2.webm" type="video/webm">
                 <source src="https://web-assets-r2.zoneup.in/Home/guidance2.mp4" type="video/mp4">
               </video>
@@ -746,7 +748,7 @@
           <div class="feature-item">
             <div class="feature-img-wrap">
               <picture>
-                <source srcset="https://web-assets-r2.zoneup.in/Home/genderOnlyPost.webp" type="image/webp">
+                <source srcset="assets/home/genderOnlyPost.webp" type="image/webp">
                 <img decoding="async" loading="lazy" src="https://web-assets-r2.zoneup.in/Home/genderOnlyPost.jpg"
                   alt="Gender only Post" class="feature-img" width="600" height="400">
               </picture>
@@ -777,7 +779,7 @@
           <div class="feature-item">
             <div class="feature-img-wrap">
               <picture>
-                <source srcset="https://web-assets-r2.zoneup.in/Home/lessScrollingMoreMeeting.webp" type="image/webp">
+                <source srcset="assets/home/lessScrollingMoreMeeting.webp" type="image/webp">
                 <img decoding="async" loading="lazy"
                   src="https://web-assets-r2.zoneup.in/Home/lessScrollingMoreMeeting.jpg"
                   alt="Less Scrolling, More Meeting" class="feature-img" width="600" height="400">
@@ -950,7 +952,8 @@
     </div>
   </footer>
 
-  <script src="main.js?v=53.0"></script>
+  <script src="main.js?v=54.0"></script>
+  <script src="premium.js?v=1"></script>
   <script>
     // Page transition: fade in on load, fade out on navigate
     function showPage() {
@@ -965,6 +968,8 @@
       var link = e.target.closest('a[href]');
       if (!link) return;
       var href = link.getAttribute('href');
+      // Let new-tab clicks and email/phone links behave normally
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || /^(mailto|tel):/i.test(href || '')) return;
       // Only intercept actual page navigations (not anchors or #)
       if (!href || href.startsWith('#') || href.startsWith('javascript') || link.target === '_blank') return;
       e.preventDefault();
